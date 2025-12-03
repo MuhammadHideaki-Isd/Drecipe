@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Drecipes</title>
+		<link rel="stylesheet" href="styles.css"/>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="container">
+				<h1 class="brand">Recipe Finder</h1>
+				<div class="header-actions">
+					<button id="theme-toggle" class="btn" aria-pressed="false" aria-label="Toggle theme">Light theme</button>
+				</div>
+				<p class="tagline">Search recipes — quick, responsive, and offline-friendly</p>
+			</div>
+		</header>
+
+		<main class="container main-grid">
+			<section class="controls">
+				<form id="search-form" class="search-form" aria-label="Search recipes">
+					<input id="search-input" type="search" placeholder="Search meals, e.g. Arrabiata" aria-label="Search meals" />
+					<div class="controls-row">
+						<button type="submit" >Search Recipe</button>
+						<button id="random-btn" type="button" class="btn">Random Recipe</button>
+					</div>
+				</form>
+
+				<div class="filter-panel" aria-label="Filter recipes">
+					<label>Category
+						<select id="category-select">
+							<option value="">All categories</option>
+						</select>
+					</label>
+
+					<label>Area
+						<select id="area-select">
+							<option value="">All areas</option>
+						</select>
+					</label>
+
+					<div class="controls-row">
+						<button id="apply-filters" class="btn">Apply filters</button>
+						<button id="clear-filters" class="btn">Clear</button>
+					</div>
+				</div>
+
+				<div id="favorites" class="favorites" aria-live="polite">
+					<h3>Favorites</h3>
+					<p class="muted">No favorites yet.</p>
+					<ul id="favorites-list" class="fav-list"></ul>
+				</div>
+			</section>
+
+			<section class="results">
+				<div id="status" class="status muted">Start by searching for a recipe above.</div>
+				<div id="results-grid" class="grid"></div>
+			</section>
+		</main>
+
+		<div id="modal" class="modal hidden" role="dialog" aria-hidden="true">
+			<div class="modal-backdrop" id="modal-backdrop"></div>
+			<article class="modal-panel" role="document" tabindex="-1">
+				<button id="modal-close" class="modal-close" aria-label="Close">✕</button>
+				<div id="meal-detail"></div>
+			</article>
+		</div>
+
+		<footer class="site-footer">
+			<div class="container">
+				<small>own M.Hideaki I.™️ <br>
+                built with HTML, CSS, JS and TheMealDB API</small> 
+				<h1 class="brand">Drecipes</h1>
+			</div>
+		</footer>
+
+		<script src="app.js" defer></script>
+	</body>
+</html>
